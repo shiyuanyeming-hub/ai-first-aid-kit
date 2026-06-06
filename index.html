@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="AI First Aid Kit 是一个面向文科生和 AI 新手的交互式 AI 扫盲网站。"
+    />
+    <title>AI First Aid Kit | 给文科生和 AI 新手的急救包</title>
+    <link rel="stylesheet" href="./assets/styles.css" />
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+    <script type="module" src="./src/app.mjs"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="AI First Aid Kit">
+        <span class="brand-mark">AI</span>
+        <span>
+          <strong>First Aid Kit</strong>
+          <small>给文科生和 AI 新手的急救包</small>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="页面导航">
+        <a href="#diagnostic">体检</a>
+        <a href="#concepts">黑话</a>
+        <a href="#scenarios">场景</a>
+        <a href="#roadmap">路线</a>
+        <a href="#risk">避坑</a>
+      </nav>
+    </header>
+
+    <main id="home">
+      <section class="hero band">
+        <div class="hero-copy">
+          <p class="eyebrow">AI Literacy for Humanities</p>
+          <h1>别先学公式，先学会和 AI 安全地共事。</h1>
+          <p class="lead">
+            从测验开始，找到你的入门路线；从黑话翻译、场景工作流、风险核查和 7 天练习里，建立真正可迁移的 AI 素养。
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#diagnostic">
+              <i data-lucide="stethoscope"></i>
+              开始 3 分钟体检
+            </a>
+            <a class="button secondary" href="#concepts">
+              <i data-lucide="search"></i>
+              查一个 AI 黑话
+            </a>
+          </div>
+        </div>
+        <div class="map-panel" aria-label="AI 基础能力地图">
+          <div class="map-header">
+            <span>Learning Map</span>
+            <strong>从“会用”到“用得可靠”</strong>
+          </div>
+          <div class="knowledge-map" id="pipeline-map"></div>
+          <div class="pipeline-detail" id="pipeline-detail"></div>
+        </div>
+      </section>
+
+      <section id="diagnostic" class="band section-grid">
+        <div class="section-title">
+          <p class="eyebrow">Diagnostic</p>
+          <h2>你的 AI 起点是哪一类？</h2>
+          <p>选择最接近你的状态，下面会即时生成路线建议。</p>
+        </div>
+        <div class="quiz-board" id="quiz-board"></div>
+        <aside class="result-panel" id="profile-result"></aside>
+      </section>
+
+      <section id="concepts" class="band">
+        <div class="section-title wide">
+          <p class="eyebrow">Jargon Translator</p>
+          <h2>AI 黑话翻译器</h2>
+          <p>每个词都给出人话解释、底层机制、常见误区和一个能马上做的动作。</p>
+        </div>
+        <div class="toolbar">
+          <label class="search-box">
+            <i data-lucide="search"></i>
+            <input id="concept-search" type="search" placeholder="搜索：Agent、RAG、幻觉、Token..." />
+          </label>
+          <div class="filter-row" id="concept-filters" aria-label="概念分类筛选"></div>
+        </div>
+        <div class="concept-grid" id="concept-grid"></div>
+      </section>
+
+      <section id="scenarios" class="band section-grid scenario-section">
+        <div class="section-title">
+          <p class="eyebrow">Playbooks</p>
+          <h2>文科场景 Prompt 生成器</h2>
+          <p>选择场景，填入你的材料和目标，生成一份更像“工作单”的 prompt。</p>
+        </div>
+        <div class="scenario-list" id="scenario-list"></div>
+        <div class="prompt-builder">
+          <div class="field-grid">
+            <label>
+              我的角色
+              <input id="prompt-role" value="文科本科生" />
+            </label>
+            <label>
+              我的材料
+              <input id="prompt-source" value="一篇课程论文或行业报告" />
+            </label>
+            <label>
+              想要的输出
+              <input id="prompt-output" value="结构化笔记和课堂汇报提纲" />
+            </label>
+            <label>
+              额外约束
+              <input id="prompt-constraints" value="保留来源，区分事实和推论" />
+            </label>
+          </div>
+          <textarea id="prompt-output-box" rows="12" aria-label="生成的 prompt"></textarea>
+          <div class="prompt-actions">
+            <button class="button primary" id="copy-prompt" type="button">
+              <i data-lucide="copy"></i>
+              复制 Prompt
+            </button>
+            <span id="copy-status" role="status"></span>
+          </div>
+        </div>
+      </section>
+
+      <section id="roadmap" class="band">
+        <div class="section-title wide">
+          <p class="eyebrow">7-Day Route</p>
+          <h2>7 天 AI 入门路线</h2>
+          <p>每天只做一个小任务。打卡状态会保存在本机浏览器里。</p>
+        </div>
+        <div class="progress-shell">
+          <div>
+            <strong id="progress-label">0 / 7 completed</strong>
+            <span>把“看懂”变成“做过”。</span>
+            <button class="mini-button" id="reset-progress" type="button">重置打卡</button>
+          </div>
+          <div class="progress-track" aria-hidden="true"><span id="progress-bar"></span></div>
+        </div>
+        <div class="roadmap-grid" id="roadmap-grid"></div>
+      </section>
+
+      <section id="risk" class="band section-grid">
+        <div class="section-title">
+          <p class="eyebrow">Trust Check</p>
+          <h2>这件事能不能直接交给 AI？</h2>
+          <p>选出任务风险，生成核查步骤。尤其适合作业、论文、简历和含隐私材料的场景。</p>
+        </div>
+        <div class="risk-board" id="risk-board"></div>
+        <aside class="risk-result" id="risk-result"></aside>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <strong>AI First Aid Kit</strong>
+      <span>Use AI with context, evidence, and human judgment.</span>
+      <a href="https://github.com/shiyuanyeming-hub" rel="noreferrer">GitHub</a>
+    </footer>
+  </body>
+</html>
